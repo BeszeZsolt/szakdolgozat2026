@@ -14,6 +14,10 @@ import statsmodels.api as sm
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 from statsmodels.iolib.summary2 import summary_col
 
+import os
+os.makedirs("Export", exist_ok=True)
+os.makedirs("ÁBRÁK", exist_ok=True)
+
 # ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
 # 1. VÁLASZTÁS 2022
 # ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
@@ -96,12 +100,12 @@ for megye in megyek:
 
 valasztas26 = pd.concat(tablak26, ignore_index=True)
 
-# Azonosítók: a kötőjelek nélküli kód első 8 jegye a szavazókör, első 5 jegye a település
 valasztas26["KÖR_ID"] = valasztas26["Szavazókör azonosító"].str.replace("-", "").str[:8]
 valasztas26["TELEP_KÓD"] = valasztas26["KÖR_ID"].str[:5]
 
 # 2.2 Pártlistás érvényes szavazatok (01–05: MKKP, TISZA, Mi Hazánk, DK, FIDESZ-KDNP)
 valasztas26["PÁRTLISTÁS_ÉRVÉNYES"] = valasztas26["01"] + valasztas26["02"] + valasztas26["03"] + valasztas26["04"] + valasztas26["05"]
+print(valasztas26["PÁRTLISTÁS_ÉRVÉNYES"].isnull().sum())   # 0
 
 # 2.3 Számlálókörök: ahová átjelentkezéssel / külképviseleten leadott borítékok érkeztek
 valasztas26["SZÁMLÁLÓKÖR"] = valasztas26["IL"] > 0
@@ -217,7 +221,9 @@ ksh25.iloc[:, 14:19] = ksh25.iloc[:, 14:19].fillna(0)
 
 print(ksh21.isnull().sum().sum(), ksh25.isnull().sum().sum())   # 23 23 (csak a kerületek KSH-kódja)
 print((ksh21["GYEREK21"] + ksh21["IDŐS21"] + ksh21["AKTÍVKORÚ21"] != ksh21["NÉPESSÉG21"]).sum())   # 0
+print((ksh25["GYEREK25"] + ksh25["IDŐS25"] + ksh25["AKTÍVKORÚ25"] != ksh25["NÉPESSÉG25"]).sum())   # 0
 print((ksh25["LAKÁS_1SZ25"] + ksh25["LAKÁS_2SZ25"] + ksh25["LAKÁS_3SZ25"] + ksh25["LAKÁS_4SZ25"] != ksh25["LAKÁS25"]).sum())   # 0
+print((ksh21["LAKÁS_1SZ21"] + ksh21["LAKÁS_2SZ21"] + ksh21["LAKÁS_3SZ21"] + ksh21["LAKÁS_4SZ21"] != ksh21["LAKÁS21"]).sum())   # 0
 
 # 4.4 Kerületnevek
 kerulet_nevek = {"Budapest 01. ker.": "Budapest I. kerület", "Budapest 02. ker.": "Budapest II. kerület",

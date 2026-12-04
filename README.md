@@ -4,6 +4,8 @@
 Besze Zsolt,
 Budapesti Corvinus Egyetem, Gazdaságinformatikus BSc, 2026
 
+Konzulens: Kovács László
+
 Az elemzés kódja (`elemzes.py`) és a felhasznált adatok.
 
 ### Adatok
